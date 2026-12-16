@@ -1,0 +1,70 @@
+-- Database aplikasi REKAM (Rekap Keuangan Mahasiswa) - UAS Pemrograman CMS
+-- Data di bawah adalah DATA CONTOH/DUMMY.
+
+CREATE DATABASE IF NOT EXISTS `db_rekam` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `db_rekam`;
+
+DROP TABLE IF EXISTS `transaksi`;
+CREATE TABLE `transaksi` (
+  `id_transaksi` int(11) NOT NULL AUTO_INCREMENT,
+  `tanggal` date NOT NULL,
+  `jenis` enum('Pemasukan','Pengeluaran') NOT NULL,
+  `kategori` varchar(50) NOT NULL,
+  `keterangan` varchar(255) NOT NULL,
+  `nominal` int(11) NOT NULL,
+  `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_transaksi`),
+  KEY `idx_tanggal` (`tanggal`),
+  KEY `idx_jenis` (`jenis`),
+  KEY `idx_kategori` (`kategori`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `transaksi` (`tanggal`, `jenis`, `kategori`, `keterangan`, `nominal`) VALUES
+('2026-07-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-07-03', 'Pengeluaran', 'Tempat Tinggal', 'Bayar kos bulanan', 450000),
+('2026-07-05', 'Pengeluaran', 'Makanan', 'Belanja bahan makanan', 180000),
+('2026-07-09', 'Pengeluaran', 'Transportasi', 'Bensin motor', 60000),
+('2026-07-14', 'Pengeluaran', 'Pendidikan', 'Cetak laporan praktikum', 45000),
+('2026-07-18', 'Pemasukan', 'Freelance', 'Desain poster kegiatan HMJ', 250000),
+('2026-07-20', 'Pengeluaran', 'Hiburan', 'Nonton bareng teman', 50000),
+('2026-07-26', 'Pengeluaran', 'Makanan', 'Makan di warung', 95000),
+('2026-08-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-08-03', 'Pengeluaran', 'Tempat Tinggal', 'Bayar kos bulanan', 450000),
+('2026-08-06', 'Pengeluaran', 'Makanan', 'Belanja bulanan', 210000),
+('2026-08-10', 'Pengeluaran', 'Pendidikan', 'Beli buku referensi', 120000),
+('2026-08-12', 'Pemasukan', 'Beasiswa', 'Beasiswa prestasi semester genap', 600000),
+('2026-08-15', 'Pengeluaran', 'Transportasi', 'Bensin motor', 70000),
+('2026-08-22', 'Pengeluaran', 'Hiburan', 'Jalan-jalan akhir pekan', 90000),
+('2026-08-27', 'Pengeluaran', 'Kesehatan', 'Beli vitamin', 35000),
+('2026-09-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-09-03', 'Pengeluaran', 'Tempat Tinggal', 'Bayar kos bulanan', 450000),
+('2026-09-07', 'Pengeluaran', 'Makanan', 'Makan harian', 240000),
+('2026-09-11', 'Pengeluaran', 'Pendidikan', 'Paket data kuliah daring', 85000),
+('2026-09-16', 'Pengeluaran', 'Transportasi', 'Bensin dan servis motor', 150000),
+('2026-09-20', 'Pemasukan', 'Freelance', 'Jasa edit video', 400000),
+('2026-09-23', 'Pengeluaran', 'Hiburan', 'Langganan streaming', 55000),
+('2026-09-28', 'Pengeluaran', 'Lainnya', 'Iuran kegiatan kelas', 30000),
+('2026-10-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-10-03', 'Pengeluaran', 'Tempat Tinggal', 'Bayar kos bulanan', 450000),
+('2026-10-05', 'Pengeluaran', 'Makanan', 'Belanja bahan makanan', 260000),
+('2026-10-08', 'Pemasukan', 'Hadiah', 'Hadiah lomba poster', 300000),
+('2026-10-12', 'Pengeluaran', 'Pendidikan', 'Cetak dan jilid tugas', 60000),
+('2026-10-18', 'Pengeluaran', 'Transportasi', 'Bensin motor', 65000),
+('2026-10-25', 'Pengeluaran', 'Hiburan', 'Nonton film', 45000),
+('2026-10-28', 'Pengeluaran', 'Pendidikan', 'Beli alat tulis', 22000),
+('2026-10-30', 'Pengeluaran', 'Makanan', 'Sarapan bubur ayam', 12000),
+('2026-11-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-11-03', 'Pengeluaran', 'Tempat Tinggal', 'Bayar kos bulanan', 450000),
+('2026-11-05', 'Pengeluaran', 'Makanan', 'Belanja bahan makanan', 230000),
+('2026-11-10', 'Pengeluaran', 'Lainnya', 'Iuran kegiatan kelas', 20000),
+('2026-11-15', 'Pengeluaran', 'Transportasi', 'Bensin motor', 80000),
+('2026-11-18', 'Pengeluaran', 'Transportasi', 'Ongkos angkot ke kampus', 10000),
+('2026-11-20', 'Pengeluaran', 'Pendidikan', 'Paket data kuliah daring', 55000),
+('2026-11-21', 'Pemasukan', 'Freelance', 'Desain logo UMKM', 350000),
+('2026-11-22', 'Pengeluaran', 'Kesehatan', 'Beli vitamin', 30000),
+('2026-11-27', 'Pengeluaran', 'Makanan', 'Makan malam warung', 18000),
+('2026-11-28', 'Pengeluaran', 'Hiburan', 'Nonton film bersama teman', 40000),
+('2026-12-01', 'Pemasukan', 'Uang Saku', 'Uang saku bulanan dari orang tua', 1500000),
+('2026-12-01', 'Pengeluaran', 'Transportasi', 'Bensin motor', 25000),
+('2026-12-02', 'Pengeluaran', 'Makanan', 'Makan siang di kantin kampus', 15000),
+('2026-12-02', 'Pengeluaran', 'Pendidikan', 'Fotokopi modul kuliah', 12000);
